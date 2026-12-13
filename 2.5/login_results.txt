@@ -1,0 +1,21 @@
+2.5 | Підготовка тимчасового сервера PostgreSQL…
+docs_admin_lab f06d6556ce4e3e2b23755ebb0d14d9c134c8111aba1d7f52a4c55b64bb19877e
+docs_admin_restore f06d6556ce4e3e2b23755ebb0d14d9c134c8111aba1d7f52a4c55b64bb19877e
+PASS docs_admin_restore
+docs_admin_plain f06d6556ce4e3e2b23755ebb0d14d9c134c8111aba1d7f52a4c55b64bb19877e
+PASS docs_admin_plain
+docs_admin_migrated f06d6556ce4e3e2b23755ebb0d14d9c134c8111aba1d7f52a4c55b64bb19877e
+PASS docs_admin_migrated
+PASS LOGIN docs_admin_lab lab25_analyst ALLOW OK DENY 42501
+PASS LOGIN docs_admin_restore lab25_analyst ALLOW OK DENY 42501
+PASS LOGIN docs_admin_plain lab25_analyst ALLOW OK DENY 42501
+PASS LOGIN docs_admin_migrated lab25_analyst ALLOW OK DENY 42501
+PASS LOGIN docs_admin_lab lab25_operator ALLOW OK DENY 42501
+PASS LOGIN docs_admin_restore lab25_operator ALLOW OK DENY 42501
+PASS LOGIN docs_admin_plain lab25_operator ALLOW OK DENY 42501
+PASS LOGIN docs_admin_migrated lab25_operator ALLOW OK DENY 42501
+PASS LOGIN docs_admin_lab lab25_auditor ALLOW OK DENY 42501
+PASS LOGIN docs_admin_restore lab25_auditor ALLOW OK DENY 42501
+PASS LOGIN docs_admin_plain lab25_auditor ALLOW OK DENY 42501
+PASS LOGIN docs_admin_migrated lab25_auditor ALLOW OK DENY 42501
+Перевірено три копії та входи трьох користувачів у чотири бази. Тимчасовий сервер зупинено.

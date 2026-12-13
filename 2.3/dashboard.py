@@ -63,6 +63,18 @@ def protocol():
         ("Аудитор", "Читати документи та їх типи", "Читати мітки, змінювати документи")],
         columns=["Роль", "Дозволено", "Заборонено"]), hide_index=True, width="stretch")
     st.info("Кожну копію порівнюємо з оригіналом за SHA-256 рядків п’яти таблиць. Права доступу перевіряємо окремо.")
+    login_path = path.with_name("login_results.txt")
+    if login_path.is_file():
+        checks = login_path.read_text(encoding="utf-8-sig")
+        entries = set(checks.splitlines())
+        verified = sum(
+            f"PASS LOGIN docs_admin_{db} lab25_{role} ALLOW OK DENY 42501" in entries
+            for db in ("lab", "restore", "plain", "migrated")
+            for role in ("analyst", "operator", "auditor")
+        )
+        with st.expander(f"Вхід і права доступу · підтверджено {verified} із 12 перевірок"):
+            st.write("Три користувачі входять у кожну з чотирьох баз. Код 42501 означає, що сервер відхилив заборонену дію.")
+            st.code(checks, language="text", height=285)
     with st.expander("Переглянути контрольні суми та протокол"):
         st.code(log, language="text", height=330)
 
@@ -75,7 +87,7 @@ def reset():
 
 def incidents():
     banner("2.3", "Облік кіберінцидентів",
-           "Почни з «Потребують перевірки» або введи «Фішинг» і натисни Enter. Дані навчальні.")
+           "Введіть «Фішинг» і натисніть Enter або виберіть статус «Потребують перевірки». Дані навчальні.")
     try:
         data = pd.DataFrame(search(), columns=["№", "Подія", "Підрозділ", "Регіон", "Ризик", "Статус"])
     except sqlite3.Error as exc:
@@ -100,9 +112,12 @@ def incidents():
     m[1].metric("Потребують перевірки", n)
     m[2].metric("У межах порога", len(rows) - n)
     if rows.empty:
-        st.info("Збігів немає. Зміни умови або натисни «Скинути», щоб повернути всі події.")
+        st.info("Збігів немає. Змініть умови або натисніть «Скинути», щоб повернути всі події.")
         return
-    left, right = st.columns([2.25, 1])
+    top = rows.iloc[0]  # search() orders by descending risk, then event ID.
+    st.markdown(f"**Найвищий ризик у вибірці — {top['Ризик']}/100**　·　"
+                f"№{top['№']}　·　{top['Подія']}　·　{top['Підрозділ']}　·　{top['Регіон']}")
+    left, right = st.columns([2.1, 1])
     with left:
         st.subheader("Журнал подій")
         view = rows.copy()
@@ -113,9 +128,9 @@ def incidents():
     with right:
         st.subheader("Події за типом")
         counts = rows["Подія"].value_counts().rename_axis("Тип").reset_index(name="Кількість")
-        st.bar_chart(counts, x="Тип", y="Кількість", horizontal=True, color="#0c9990",
-                     height=235, x_label="", y_label="", sort="-Кількість")
-        st.write("**Понад 70 балів** — перевірити. Оцінка 70 ще в межах порога. Оцінки виставив аналітик.")
+        for kind, count in counts.itertuples(index=False, name=None):
+            st.progress(int(count) / len(rows), text=f"{kind} · {count} з {len(rows)}")
+        st.caption("Понад 70 балів — перевірити. Рівно 70 ще в межах порога. Оцінки виставив аналітик.")
     st.download_button("Завантажити вибірку CSV", rows.to_csv(index=False, sep=";").encode("utf-8-sig"),
                        "incidents.csv", "text/csv")
 

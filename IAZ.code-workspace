@@ -1,0 +1,136 @@
+{
+  "folders": [
+    {
+      "name": "IAZ · Практичні",
+      "path": "."
+    }
+  ],
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "2.3 | Усі кіберінциденти",
+        "type": "process",
+        "command": "python",
+        "args": [
+          "-B",
+          "-X",
+          "utf8",
+          "2.3/app.py"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true
+        },
+        "group": "build",
+        "linux": {
+          "command": "python3"
+        },
+        "osx": {
+          "command": "python3"
+        }
+      },
+      {
+        "label": "2.3 | Пошук за словом",
+        "type": "process",
+        "command": "python",
+        "args": [
+          "-B",
+          "-X",
+          "utf8",
+          "2.3/app.py",
+          "${input:query}"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true
+        },
+        "group": "build",
+        "linux": {
+          "command": "python3"
+        },
+        "osx": {
+          "command": "python3"
+        }
+      },
+      {
+        "label": "2.5 | Перевірка в тимчасовій базі",
+        "type": "process",
+        "command": "python",
+        "args": [
+          "-B",
+          "-X",
+          "utf8",
+          "2.5/demo.py"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true
+        },
+        "group": "build",
+        "linux": {
+          "command": "python3"
+        },
+        "osx": {
+          "command": "python3"
+        }
+      },
+      {
+        "label": "2.3 | Вебпанель Streamlit",
+        "type": "process",
+        "command": "python",
+        "args": [
+          "-B",
+          "-X",
+          "utf8",
+          "-m",
+          "streamlit",
+          "run",
+          "2.3/dashboard.py",
+          "--server.address=127.0.0.1",
+          "--server.headless=false",
+          "--browser.gatherUsageStats=false"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "reveal": "always",
+          "panel": "dedicated",
+          "clear": true
+        },
+        "group": "build",
+        "linux": {
+          "command": "python3"
+        },
+        "osx": {
+          "command": "python3"
+        }
+      }
+    ],
+    "inputs": [
+      {
+        "id": "query",
+        "type": "promptString",
+        "description": "Введи тип події, групу або регіон",
+        "default": "Фішинг"
+      }
+    ]
+  }
+}
