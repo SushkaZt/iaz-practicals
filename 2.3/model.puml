@@ -1,0 +1,32 @@
+@startuml
+hide circle
+skinparam linetype ortho
+entity regions {
+ * id : INTEGER <<PK>>
+ --
+ * name : TEXT
+ * zone : TEXT
+}
+entity units {
+ * id : INTEGER <<PK>>
+ --
+ * name : TEXT
+ * region_id : INTEGER <<FK>>
+}
+entity kinds {
+ * id : INTEGER <<PK>>
+ --
+ * name : TEXT
+ * channel : TEXT
+}
+entity incidents {
+ * id : INTEGER <<PK>>
+ --
+ * kind_id : INTEGER <<FK>>
+ * unit_id : INTEGER <<FK>>
+ * risk : INTEGER
+}
+regions ||--o{ units : охоплює
+units ||--o{ incidents : опрацьовує
+kinds ||--o{ incidents : класифікує
+@enduml
