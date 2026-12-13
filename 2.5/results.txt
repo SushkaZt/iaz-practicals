@@ -1,0 +1,478 @@
+BEGIN
+REVOKE
+GRANT
+REVOKE
+REVOKE
+GRANT
+GRANT
+ALTER DEFAULT PRIVILEGES
+GRANT
+GRANT
+GRANT
+COMMIT
+
+ current_database | current_user 
+------------------+--------------
+ docs_admin_lab   | tester
+(1 row)
+
+ reg_no |             title             |   name   |   doc_type   | status 
+--------+-------------------------------+----------+--------------+--------
+ D-001  | Фішинг • подія 1              | Група 01 | Повідомлення | review
+ D-002  | Аномальний вхід • подія 2     | Група 03 | Повідомлення | draft
+ D-003  | Збій доступу • подія 3        | Група 02 | Повідомлення | draft
+ D-004  | Фішинг • подія 4              | Група 06 | Повідомлення | review
+ D-005  | Втрата носія • подія 5        | Група 04 | Повідомлення | review
+ D-006  | Порушення політики • подія 6  | Група 05 | Повідомлення | draft
+ D-007  | Збій доступу • подія 7        | Група 01 | Повідомлення | draft
+ D-008  | Аномальний вхід • подія 8     | Група 02 | Повідомлення | review
+ D-009  | Фішинг • подія 9              | Група 05 | Повідомлення | draft
+ D-010  | Порушення політики • подія 10 | Група 03 | Повідомлення | draft
+(10 rows)
+
+ status | count 
+--------+-------
+ draft  |     6
+ review |     4
+(2 rows)
+
+ links 
+-------
+    14
+(1 row)
+
+        conrelid         |            conname             
+-------------------------+--------------------------------
+ training.departments    | departments_name_key
+ training.departments    | departments_pkey
+ training.document_types | document_types_name_key
+ training.document_types | document_types_pkey
+ training.tags           | tags_name_key
+ training.tags           | tags_pkey
+ training.documents      | documents_department_id_fkey
+ training.documents      | documents_pkey
+ training.documents      | documents_reg_no_key
+ training.documents      | documents_status_check
+ training.documents      | documents_type_id_fkey
+ training.document_tags  | document_tags_document_id_fkey
+ training.document_tags  | document_tags_pkey
+ training.document_tags  | document_tags_tag_id_fkey
+(14 rows)
+
+
+BEGIN
+CREATE TABLE
+INSERT 0 1
+SET
+ current_user  | count 
+---------------+-------
+ lab25_analyst |    10
+(1 row)
+
+ id 
+----
+  1
+(1 row)
+
+psql:05_permissions.sql:10: NOTICE:  PASS analyst CREATE denied
+psql:05_permissions.sql:10: NOTICE:  PASS analyst UPDATE denied
+DO
+RESET
+SET
+ document_id | status 
+-------------+--------
+          11 | draft
+(1 row)
+
+INSERT 0 1
+ status 
+--------
+ review
+(1 row)
+
+UPDATE 1
+psql:05_permissions.sql:19: NOTICE:  PASS operator DELETE denied
+psql:05_permissions.sql:19: NOTICE:  PASS departments UPDATE denied
+DO
+RESET
+REVOKE
+SET
+psql:05_permissions.sql:25: NOTICE:  PASS REVOKE
+DO
+RESET
+GRANT
+SET
+UPDATE 1
+RESET
+SET
+ current_user  | count 
+---------------+-------
+ lab25_auditor |    11
+(1 row)
+
+psql:05_permissions.sql:37: NOTICE:  PASS auditor tags denied
+psql:05_permissions.sql:37: NOTICE:  PASS auditor UPDATE denied
+DO
+ROLLBACK
+
+docs_admin_lab f06d6556ce4e3e2b23755ebb0d14d9c134c8111aba1d7f52a4c55b64bb19877e
+lab25.dump 16290 67decb62c8f5897092fe97441aa0ddb019fc822d86cabd415af532bdefd1e9a7
+lab25.sql 11840 39796c84b4880e9fb1c5bc11e427b753a0b3930d8d94a84fc913b11817561847
+schema.sql 9307 3c70991daeea4de703b8ddc165fb9d2c7919e6843681b97b1afe7eb753a79e17
+BEGIN
+REVOKE
+GRANT
+REVOKE
+REVOKE
+GRANT
+GRANT
+ALTER DEFAULT PRIVILEGES
+GRANT
+GRANT
+GRANT
+COMMIT
+
+  current_database  | current_user 
+--------------------+--------------
+ docs_admin_restore | tester
+(1 row)
+
+ reg_no |             title             |   name   |   doc_type   | status 
+--------+-------------------------------+----------+--------------+--------
+ D-001  | Фішинг • подія 1              | Група 01 | Повідомлення | review
+ D-002  | Аномальний вхід • подія 2     | Група 03 | Повідомлення | draft
+ D-003  | Збій доступу • подія 3        | Група 02 | Повідомлення | draft
+ D-004  | Фішинг • подія 4              | Група 06 | Повідомлення | review
+ D-005  | Втрата носія • подія 5        | Група 04 | Повідомлення | review
+ D-006  | Порушення політики • подія 6  | Група 05 | Повідомлення | draft
+ D-007  | Збій доступу • подія 7        | Група 01 | Повідомлення | draft
+ D-008  | Аномальний вхід • подія 8     | Група 02 | Повідомлення | review
+ D-009  | Фішинг • подія 9              | Група 05 | Повідомлення | draft
+ D-010  | Порушення політики • подія 10 | Група 03 | Повідомлення | draft
+(10 rows)
+
+ status | count 
+--------+-------
+ draft  |     6
+ review |     4
+(2 rows)
+
+ links 
+-------
+    14
+(1 row)
+
+        conrelid         |            conname             
+-------------------------+--------------------------------
+ training.departments    | departments_name_key
+ training.departments    | departments_pkey
+ training.document_tags  | document_tags_document_id_fkey
+ training.document_tags  | document_tags_pkey
+ training.document_tags  | document_tags_tag_id_fkey
+ training.document_types | document_types_name_key
+ training.document_types | document_types_pkey
+ training.documents      | documents_department_id_fkey
+ training.documents      | documents_pkey
+ training.documents      | documents_reg_no_key
+ training.documents      | documents_status_check
+ training.documents      | documents_type_id_fkey
+ training.tags           | tags_name_key
+ training.tags           | tags_pkey
+(14 rows)
+
+
+BEGIN
+CREATE TABLE
+INSERT 0 1
+SET
+ current_user  | count 
+---------------+-------
+ lab25_analyst |    10
+(1 row)
+
+ id 
+----
+  1
+(1 row)
+
+psql:05_permissions.sql:10: NOTICE:  PASS analyst CREATE denied
+psql:05_permissions.sql:10: NOTICE:  PASS analyst UPDATE denied
+DO
+RESET
+SET
+ document_id | status 
+-------------+--------
+          12 | draft
+(1 row)
+
+INSERT 0 1
+ status 
+--------
+ review
+(1 row)
+
+UPDATE 1
+psql:05_permissions.sql:19: NOTICE:  PASS operator DELETE denied
+psql:05_permissions.sql:19: NOTICE:  PASS departments UPDATE denied
+DO
+RESET
+REVOKE
+SET
+psql:05_permissions.sql:25: NOTICE:  PASS REVOKE
+DO
+RESET
+GRANT
+SET
+UPDATE 1
+RESET
+SET
+ current_user  | count 
+---------------+-------
+ lab25_auditor |    11
+(1 row)
+
+psql:05_permissions.sql:37: NOTICE:  PASS auditor tags denied
+psql:05_permissions.sql:37: NOTICE:  PASS auditor UPDATE denied
+DO
+ROLLBACK
+
+docs_admin_restore f06d6556ce4e3e2b23755ebb0d14d9c134c8111aba1d7f52a4c55b64bb19877e
+PASS docs_admin_restore
+BEGIN
+REVOKE
+GRANT
+REVOKE
+REVOKE
+GRANT
+GRANT
+ALTER DEFAULT PRIVILEGES
+GRANT
+GRANT
+GRANT
+COMMIT
+
+ current_database | current_user 
+------------------+--------------
+ docs_admin_plain | tester
+(1 row)
+
+ reg_no |             title             |   name   |   doc_type   | status 
+--------+-------------------------------+----------+--------------+--------
+ D-001  | Фішинг • подія 1              | Група 01 | Повідомлення | review
+ D-002  | Аномальний вхід • подія 2     | Група 03 | Повідомлення | draft
+ D-003  | Збій доступу • подія 3        | Група 02 | Повідомлення | draft
+ D-004  | Фішинг • подія 4              | Група 06 | Повідомлення | review
+ D-005  | Втрата носія • подія 5        | Група 04 | Повідомлення | review
+ D-006  | Порушення політики • подія 6  | Група 05 | Повідомлення | draft
+ D-007  | Збій доступу • подія 7        | Група 01 | Повідомлення | draft
+ D-008  | Аномальний вхід • подія 8     | Група 02 | Повідомлення | review
+ D-009  | Фішинг • подія 9              | Група 05 | Повідомлення | draft
+ D-010  | Порушення політики • подія 10 | Група 03 | Повідомлення | draft
+(10 rows)
+
+ status | count 
+--------+-------
+ draft  |     6
+ review |     4
+(2 rows)
+
+ links 
+-------
+    14
+(1 row)
+
+        conrelid         |            conname             
+-------------------------+--------------------------------
+ training.departments    | departments_name_key
+ training.departments    | departments_pkey
+ training.document_tags  | document_tags_document_id_fkey
+ training.document_tags  | document_tags_pkey
+ training.document_tags  | document_tags_tag_id_fkey
+ training.document_types | document_types_name_key
+ training.document_types | document_types_pkey
+ training.documents      | documents_department_id_fkey
+ training.documents      | documents_pkey
+ training.documents      | documents_reg_no_key
+ training.documents      | documents_status_check
+ training.documents      | documents_type_id_fkey
+ training.tags           | tags_name_key
+ training.tags           | tags_pkey
+(14 rows)
+
+
+BEGIN
+CREATE TABLE
+INSERT 0 1
+SET
+ current_user  | count 
+---------------+-------
+ lab25_analyst |    10
+(1 row)
+
+ id 
+----
+  1
+(1 row)
+
+psql:05_permissions.sql:10: NOTICE:  PASS analyst CREATE denied
+psql:05_permissions.sql:10: NOTICE:  PASS analyst UPDATE denied
+DO
+RESET
+SET
+ document_id | status 
+-------------+--------
+          12 | draft
+(1 row)
+
+INSERT 0 1
+ status 
+--------
+ review
+(1 row)
+
+UPDATE 1
+psql:05_permissions.sql:19: NOTICE:  PASS operator DELETE denied
+psql:05_permissions.sql:19: NOTICE:  PASS departments UPDATE denied
+DO
+RESET
+REVOKE
+SET
+psql:05_permissions.sql:25: NOTICE:  PASS REVOKE
+DO
+RESET
+GRANT
+SET
+UPDATE 1
+RESET
+SET
+ current_user  | count 
+---------------+-------
+ lab25_auditor |    11
+(1 row)
+
+psql:05_permissions.sql:37: NOTICE:  PASS auditor tags denied
+psql:05_permissions.sql:37: NOTICE:  PASS auditor UPDATE denied
+DO
+ROLLBACK
+
+docs_admin_plain f06d6556ce4e3e2b23755ebb0d14d9c134c8111aba1d7f52a4c55b64bb19877e
+PASS docs_admin_plain
+BEGIN
+REVOKE
+GRANT
+REVOKE
+REVOKE
+GRANT
+GRANT
+ALTER DEFAULT PRIVILEGES
+GRANT
+GRANT
+GRANT
+COMMIT
+
+  current_database   | current_user 
+---------------------+--------------
+ docs_admin_migrated | tester
+(1 row)
+
+ reg_no |             title             |   name   |   doc_type   | status 
+--------+-------------------------------+----------+--------------+--------
+ D-001  | Фішинг • подія 1              | Група 01 | Повідомлення | review
+ D-002  | Аномальний вхід • подія 2     | Група 03 | Повідомлення | draft
+ D-003  | Збій доступу • подія 3        | Група 02 | Повідомлення | draft
+ D-004  | Фішинг • подія 4              | Група 06 | Повідомлення | review
+ D-005  | Втрата носія • подія 5        | Група 04 | Повідомлення | review
+ D-006  | Порушення політики • подія 6  | Група 05 | Повідомлення | draft
+ D-007  | Збій доступу • подія 7        | Група 01 | Повідомлення | draft
+ D-008  | Аномальний вхід • подія 8     | Група 02 | Повідомлення | review
+ D-009  | Фішинг • подія 9              | Група 05 | Повідомлення | draft
+ D-010  | Порушення політики • подія 10 | Група 03 | Повідомлення | draft
+(10 rows)
+
+ status | count 
+--------+-------
+ draft  |     6
+ review |     4
+(2 rows)
+
+ links 
+-------
+    14
+(1 row)
+
+        conrelid         |            conname             
+-------------------------+--------------------------------
+ training.departments    | departments_name_key
+ training.departments    | departments_pkey
+ training.document_tags  | document_tags_document_id_fkey
+ training.document_tags  | document_tags_pkey
+ training.document_tags  | document_tags_tag_id_fkey
+ training.document_types | document_types_name_key
+ training.document_types | document_types_pkey
+ training.documents      | documents_department_id_fkey
+ training.documents      | documents_pkey
+ training.documents      | documents_reg_no_key
+ training.documents      | documents_status_check
+ training.documents      | documents_type_id_fkey
+ training.tags           | tags_name_key
+ training.tags           | tags_pkey
+(14 rows)
+
+
+BEGIN
+CREATE TABLE
+INSERT 0 1
+SET
+ current_user  | count 
+---------------+-------
+ lab25_analyst |    10
+(1 row)
+
+ id 
+----
+  1
+(1 row)
+
+psql:05_permissions.sql:10: NOTICE:  PASS analyst CREATE denied
+psql:05_permissions.sql:10: NOTICE:  PASS analyst UPDATE denied
+DO
+RESET
+SET
+ document_id | status 
+-------------+--------
+          12 | draft
+(1 row)
+
+INSERT 0 1
+ status 
+--------
+ review
+(1 row)
+
+UPDATE 1
+psql:05_permissions.sql:19: NOTICE:  PASS operator DELETE denied
+psql:05_permissions.sql:19: NOTICE:  PASS departments UPDATE denied
+DO
+RESET
+REVOKE
+SET
+psql:05_permissions.sql:25: NOTICE:  PASS REVOKE
+DO
+RESET
+GRANT
+SET
+UPDATE 1
+RESET
+SET
+ current_user  | count 
+---------------+-------
+ lab25_auditor |    11
+(1 row)
+
+psql:05_permissions.sql:37: NOTICE:  PASS auditor tags denied
+psql:05_permissions.sql:37: NOTICE:  PASS auditor UPDATE denied
+DO
+ROLLBACK
+
+docs_admin_migrated f06d6556ce4e3e2b23755ebb0d14d9c134c8111aba1d7f52a4c55b64bb19877e
+PASS docs_admin_migrated
