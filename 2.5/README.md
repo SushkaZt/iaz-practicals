@@ -1,10 +1,59 @@
 # 2.5 · Адміністрування PostgreSQL
 [Умова IT 2025](https://github.com/RomanMykolaichuk/it2025/tree/main/Theme2/Practice25) • Облік документів про кіберінциденти
 
+**Три копії пройшли перевірку.** Аналітик, оператор і аудитор увійшли в кожну з чотирьох баз. Усі 12 перевірок підтвердили дозволені дії й очікувані відмови.
+
+[Звіт зі скриншотами](report.md) · [Протокол входів](login_results.txt) · [Захист даних](cybersecurity.md) · [Повний протокол відновлення](results.txt)
+
+![Результати перевірки PostgreSQL у вебпанелі](dashboard.jpg)
+
+## Швидка перевірка в окремому середовищі
+
+Потрібні Python 3.11 та утиліти PostgreSQL 17. Додайте каталог bin PostgreSQL до PATH. У Windows також підтримується стандартне розташування PostgreSQL 17.
+
+З папки 2.5 виконайте `python -X utf8 demo.py`. У VS Code можна відкрити [IAZ.code-workspace](../IAZ.code-workspace) і вибрати **Ctrl+Shift+B → 2.5 | Перевірка в тимчасовій базі**.
+
+Демонстрація створить власний тимчасовий сервер, виконає відновлення і перевірить входи. Дочекайтеся повідомлення про зупинку сервера. Запуск можна повторити. Результати буде видно в терміналі, збережені протоколи залишаться без змін.
+
 ## Модель
 Кожну з десяти навчальних подій [роботи 2.3](../2.3) оформлено як повідомлення. Для D-001 це фішинг у групі 01. Ризик 94 перевищує поріг 70, тому документ має статус review і дві мітки — «Фішинг» та «Пріоритет». Довідники підрозділів і типів пов’язані з documents як один до багатьох. Таблиця document_tags реалізує зв’язок багато до багатьох із tags.
 
-## Відтворення
+### ER-діаграма PostgreSQL
+
+```mermaid
+erDiagram
+    departments ||--o{ documents : "реєструє"
+    document_types ||--o{ documents : "визначає тип"
+    documents ||--o{ document_tags : "має"
+    tags ||--o{ document_tags : "позначає"
+    departments {
+        int department_id PK
+        text name UK
+    }
+    document_types {
+        int type_id PK
+        text name UK
+    }
+    documents {
+        int document_id PK
+        text reg_no UK
+        text title
+        date created_on
+        int department_id FK
+        int type_id FK
+        text status
+    }
+    document_tags {
+        int document_id PK, FK
+        int tag_id PK, FK
+    }
+    tags {
+        int tag_id PK
+        text name UK
+    }
+```
+
+## Ручний запуск зі збереженням резервних копій
 Потрібні Python 3.11, PostgreSQL 17 і його каталог bin у PATH. Запускайте один раз у чистому навчальному кластері з правами адміністратора. Скрипт створює чотири нові БД і п’ять ролей. Наявні бази не видаляє. Для підключення використайте власні PGHOST, PGPORT, PGUSER та локальний pgpass.conf. Перевірте ціль перед запуском.
 
 ```powershell
