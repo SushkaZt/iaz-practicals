@@ -1,0 +1,86 @@
+    direction     |    fn_strategic_reserve_index
+------------------+-----------------------------------
+ Південний        | Стабільна обстановка
+ Північно-Східний | Критична концентрація угруповання
+ Східний          | Ознаки накопичення резервів
+(3 rows)
+
+psql:checks.sql:2: ERROR:  Підрозділ 999 не існує
+CONTEXT:  PL/pgSQL function oiaz.sp_register_strategic_intel(bigint,text,text,text[],integer[]) line 6 at RAISE
+psql:checks.sql:3: ERROR:  Вкажіть напрямок
+CONTEXT:  PL/pgSQL function oiaz.sp_register_strategic_intel(bigint,text,text,text[],integer[]) line 9 at RAISE
+psql:checks.sql:4: ERROR:  Кожному показнику має відповідати одне значення
+CONTEXT:  PL/pgSQL function oiaz.sp_register_strategic_intel(bigint,text,text,text[],integer[]) line 13 at RAISE
+ count
+-------
+     5
+(1 row)
+
+UPDATE 3
+ report_date | value
+-------------+-------
+ 2026-12-15  |     4
+ 2026-12-04  |     3
+(2 rows)
+
+ fn_strategic_reserve_index
+-----------------------------
+ Ознаки накопичення резервів
+(1 row)
+
+BEGIN
+SELECT 1
+CALL
+SAVEPOINT
+psql:2.10/sql/03_tcl_multisource_demo.sql:28: ERROR:  Значення не може бути від’ємним або порожнім
+CONTEXT:  PL/pgSQL function oiaz.sp_register_strategic_intel(bigint,text,text,text[],integer[]) line 16 at RAISE
+ROLLBACK
+ report_type
+-------------
+ IMINT
+(1 row)
+
+CALL
+COMMIT
+ report_id | report_type |  metric   | value
+-----------+-------------+-----------+-------
+         6 | IMINT       | reserves  |     2
+         6 | IMINT       | movements |     1
+         7 | SIGINT      | movements |     3
+(3 rows)
+
+DROP TABLE
+UPDATE 3
+ report_date | value
+-------------+-------
+ 2026-12-15  |     4
+ 2026-12-04  |     3
+(2 rows)
+
+ fn_strategic_reserve_index
+-----------------------------
+ Ознаки накопичення резервів
+(1 row)
+
+BEGIN
+SELECT 1
+CALL
+SAVEPOINT
+ROLLBACK
+psql:2.10/sql/03_tcl_multisource_demo.sql:28: ERROR:  Значення не може бути від’ємним або порожнім
+CONTEXT:  PL/pgSQL function oiaz.sp_register_strategic_intel(bigint,text,text,text[],integer[]) line 16 at RAISE
+ report_type
+-------------
+ IMINT
+(1 row)
+
+CALL
+COMMIT
+ report_id | report_type |  metric   | value
+-----------+-------------+-----------+-------
+         8 | IMINT       | reserves  |     2
+         8 | IMINT       | movements |     1
+         9 | SIGINT      | movements |     3
+(3 rows)
+
+DROP TABLE
